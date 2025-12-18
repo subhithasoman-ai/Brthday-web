@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Utraja!</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: linear-gradient(to right, #ffafbd, #ffc3a0);
+        overflow: hidden;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .container {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 50px 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 10;
+    }
+
+    h1 {
+        font-family: 'Pacifico', cursive;
+        font-size: 3rem;
+        color: #ff4b5c;
+        animation: sparkle 2s infinite alternate;
+    }
+
+    @keyframes sparkle {
+        0% { text-shadow: 0 0 5px #ff4b5c, 0 0 10px #ffb400; }
+        50% { text-shadow: 0 0 15px #ff4b5c, 0 0 25px #00d084; }
+        100% { text-shadow: 0 0 5px #ff4b5c, 0 0 10px #ffb400; }
+    }
+
+    p {
+        font-size: 1.5rem;
+        margin-top: 20px;
+        color: #333;
+        animation: fadeInUp 1s ease forwards;
+        opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+        0% { opacity: 0; transform: translateY(50px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Button */
+    .surprise-btn {
+        margin-top: 30px;
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        background-color: #ff4b5c;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .surprise-btn:hover {
+        transform: scale(1.1);
+        background-color: #ff758f;
+    }
+
+    /* Hidden Surprise Message */
+    .surprise-message {
+        display: none;
+        margin-top: 20px;
+        font-size: 1.5rem;
+        color: #6a4c93;
+        animation: fadeInUp 1s ease forwards;
+    }
+
+    /* Balloons */
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        border-radius: 50%;
+        opacity: 0.9;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(-110vh) rotate(360deg); }
+    }
+
+    /* Confetti */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        top: -10px;
+        opacity: 0.8;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        0% { top: -10px; transform: rotate(0deg); }
+        100% { top: 110%; transform: rotate(360deg); }
+    }
+
+    /* Stars for surprise */
+    .star {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: #fff;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: shoot 1s forwards;
+    }
+
+    @keyframes shoot {
+        0% { transform: translateY(0) scale(0.5); opacity: 1; }
+        100% { transform: translateY(-200px) translateX(50px) scale(1.5); opacity: 0; }
+    }
+
+    audio { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Happy Birthday Utraja! 🎉</h1>
+    <p>My dear sister ❤️🎂</p>
+    <button class="surprise-btn">Click to Show Surprise 🎁</button>
+    <div class="surprise-message">Wishing you endless joy, love, and happiness! 🌟💖</div>
+</div>
+
+<!-- Birthday Music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const colors = ['#ff4b5c', '#ffb400', '#00d084', '#6a4c93', '#3f88c5'];
+
+// Confetti
+for(let i = 0; i < 50; i++) {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.width = confetti.style.height = (5 + Math.random() * 10) + 'px';
+    confetti.style.animationDuration = (3 + Math.random() * 2) + 's';
+    document.body.appendChild(confetti);
+}
+
+// Balloons
+for(let i = 0; i < 10; i++) {
+    const balloon = document.createElement('div');
+    balloon.classList.add('balloon');
+    balloon.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+    balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    balloon.style.width = 40 + Math.random() * 30 + 'px';
+    balloon.style.height = 50 + Math.random() * 40 + 'px';
+    balloon.style.animationDuration = (5 + Math.random() * 5) + 's';
+    document.body.appendChild(balloon);
+}
+
+// Surprise Button
+const btn = document.querySelector('.surprise-btn');
+const message = document.querySelector('.surprise-message');
+
+btn.addEventListener('click', () => {
+    message.style.display = 'block';
+    createStars(30);
+});
+
+// Function to create shooting stars
+function createStars(num) {
+    for(let i = 0; i < num; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.left = Math.random() * window.innerWidth + 'px';
+        star.style.top = window.innerHeight - 200 + 'px';
+        star.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        star.style.width = star.style.height = (5 + Math.random() * 10) + 'px';
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 1500);
+    }
+}
+</script>
+</body>
+</html>
